@@ -1,0 +1,113 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+	setlocale(0, "");
+	int choice1, askcountChoice, textcolorchoice;
+	int asks = 8;
+	int settingsChoice = 0;
+	int lives = 3;
+	int wins = 0;
+	string name = "безымянный пользователь";
+	int exit = 0;
+	int n;//выход
+	cout << "приветствие" << endl;
+
+	while (exit == 0) {
+		cout << "меню" << endl;
+		cout << "[1] - начать игру" << endl;
+		cout << "[2] - настройки" << endl;
+		cout << "[3] - правила" << endl;
+		cout << "[4] - выйти" << endl;
+		cin >> choice1;
+
+		switch (choice1) {
+		case 3: {
+			system("cls");
+			cout << "правила:" << endl;
+			cout << "Вы получаете очки за правильный ответ на вопрос" << endl;
+			cout << "Вы проходите дальше за правильный ответ" << endl;
+			cout << "Вы теряете жизнь при неправильном ответе" << endl;
+			cout << "выбери дальнейшее действие: " << endl;
+			cin >> n;
+			if (n == 0) {
+				cout << "меню" << endl;
+				cout << "[1] - начать игру" << endl;
+				cout << "[2] - настройки" << endl;
+				cout << "[3] - правила" << endl;
+				cout << "[4] - выйти" << endl;
+				cin >> choice1;
+			}
+			break;
+		}
+
+		case 2: {
+			system("cls");
+			cout << "настройки викторины" << endl;
+			cout << "[1] - изменить имя" << endl;
+			cout << "[2] - количество вопросов" << endl;
+			cout << "[3] - редактировать интерфейс" << endl;
+			cout << "выбери: ";
+			cin >> settingsChoice;
+
+			switch (settingsChoice) {
+			case 1: {
+				cout << "введите имя: " << endl;
+				cin >> name;
+				cout << "имя изменено на " << name << endl;
+				cout << "[0] - вернуться в меню " << endl;
+				cout << "выбери: ";
+				cin >> settingsChoice;
+				break;
+			}
+
+			case 2: {
+				cout << "количество вопросов: " << endl;
+				cout << "[1] - 8 вопросов" << endl;
+				cout << "[2] - 10 вопросов" << endl;
+				cout << "[3] - 12 вопросов" << endl;
+				cout << "выбери: ";
+				cin >> askcountChoice;
+				cout << "вы изменили количество вопросов" << endl;
+				break;
+			}
+			case 3: {
+				cout << "редактирование интерфейса: " << endl;
+				cout << "цвета текста: " << endl;
+				cout << "[1] - фиолетовый" << endl;
+				cout << "[2] - голубой" << endl;
+				cout << "выбери: ";
+				cin >> textcolorchoice;
+				if (textcolorchoice == 1) {
+					system("Color 5");
+					break;
+				}
+				else if (textcolorchoice == 2); {
+					system("Color 3");
+					break;
+				}
+				break;
+			}
+				  break;
+			}
+			break;
+		}
+		case 1: {
+			system("cls");
+			cout << "начало викторины" << endl;
+			cout << "игрок: " << name << endl;
+			cout << "жизни: " << lives << endl;
+			cout << "очков: " << wins << endl;
+
+
+			break;
+		}
+
+		}
+		cout << "[0] - вернуться в меню" << endl;
+		cout << "выбери дальнейшее действие: " << endl;
+		cin >> exit;
+	}
+
+	return 0;
+}
